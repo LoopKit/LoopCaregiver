@@ -19,7 +19,7 @@ clear user feedback matter more than anything else.
   - `LoopCaregiverKitUI`: SwiftUI shared by the app, the watch and the widgets.
   - `Tests/LoopCaregiverKitTests`: package tests (XCTest).
 - Dependencies (SPM): `LoopKit/LoopKit` @ `dev`, `gestrich/NightscoutKit` @ `feature/2023-07/bg/remote-commands`, `mattrubin/OneTimePassword` @ `develop`. These are branch pins, so `Package.resolved` decides what actually builds.
-  - Since December 2026, LoopKit's `dev` is what used to be `next-dev`, and the old `dev` is archived as `dev-3.14`. `Package.resolved` still pins LoopKit to a revision from the old line. Don't run "Update to Latest Package Versions" or delete `Package.resolved`: that would pull in the new `dev`, which Caregiver `dev` isn't built for. Ask Pete before changing the LoopKit pin.
+  - Since December 2026, LoopKit's `dev` is what used to be `next-dev` (the old `dev` is archived as `dev-3.14`), and Caregiver builds on it. LoopKit `dev` holds the unit and quantity types itself (`LoopQuantity`, `LoopUnit`): use them, not `HKQuantity`/`HKUnit`. It needs iOS 17.6 and watchOS 10.6 at least.
 - `LoopConfigOverride.xcconfig` (repo root, plus an optional `../../LoopConfigOverride.xcconfig`): display name, bundle ID, team ID, compilation flags (`SIMULATORS_ENABLED`, `DEBUG_FEATURES_ENABLED`).
 - `fastlane/`, `.github/workflows/`: Browser Build (GitHub Actions → TestFlight). See `fastlane/testflight.md`.
 - `.circleci/config.yml` is stale (it builds `Loop.xcworkspace` on Xcode 14). Ignore it.
