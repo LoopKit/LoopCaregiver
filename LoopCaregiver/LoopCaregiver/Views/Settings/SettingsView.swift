@@ -88,11 +88,11 @@ struct SettingsView: View {
         .onAppear {
             self.glucosePreference = settings.glucosePreference
         }
-        .onChange(of: glucosePreference, perform: { _ in
+        .onChange(of: glucosePreference) {
             if settings.glucosePreference != glucosePreference {
                 settings.glucosePreference = glucosePreference
             }
-        })
+        }
         .confirmationDialog("Are you sure?",
                             isPresented: $isPresentingConfirm) {
             Button("Remove \(looperService.looper.name)?", role: .destructive) {

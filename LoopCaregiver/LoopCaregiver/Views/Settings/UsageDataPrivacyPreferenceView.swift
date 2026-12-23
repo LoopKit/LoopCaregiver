@@ -48,7 +48,7 @@ struct UsageDataPrivacyPreferenceView: View {
         })
         .navigationTitle(Text("Share Data"))
         .navigationBarHidden(false)
-        .onChange(of: preference) { newValue in
+        .onChange(of: preference) { _, newValue in
             if !onboardingMode {
                 analytics.updateUsageDataPrivacyPreference(newValue)
             }
@@ -75,7 +75,7 @@ struct UsageDataPrivacyPreferenceView: View {
         }
     }
 
-    private func choice(title: String, description: String, sharingPreference: UsageDataPrivacyPreference) -> CheckmarkListItem {
+    private func choice(title: String, description: String, sharingPreference: UsageDataPrivacyPreference) -> CheckmarkListItem<EmptyView> {
         CheckmarkListItem(
             title: Text(title),
             description: Text(description),
