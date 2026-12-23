@@ -96,7 +96,7 @@ struct DemoView: View {
                                             tapLocation: tapLocation,
                                             scrollViewSize: scrollViewGeometry.size,
                                             chartSize: chartGeometry.size,
-                                            plotAreaSize: chartProxy.plotAreaSize
+                                            plotAreaSize: chartProxy.plotSize
                                         )
                                         zoom(zoomRequest: zoomRequest, viewProxy: proxy)
                                     case .zoomInTapped:
@@ -105,7 +105,7 @@ struct DemoView: View {
                                             tapLocation: nil,
                                             scrollViewSize: scrollViewGeometry.size,
                                             chartSize: chartGeometry.size,
-                                            plotAreaSize: chartProxy.plotAreaSize
+                                            plotAreaSize: chartProxy.plotSize
                                         )
                                         zoom(zoomRequest: zoomRequest, viewProxy: proxy)
                                     case .zoomOutTapped:
@@ -114,7 +114,7 @@ struct DemoView: View {
                                             tapLocation: nil,
                                             scrollViewSize: scrollViewGeometry.size,
                                             chartSize: chartGeometry.size,
-                                            plotAreaSize: chartProxy.plotAreaSize
+                                            plotAreaSize: chartProxy.plotSize
                                         )
                                         zoom(zoomRequest: zoomRequest, viewProxy: proxy)
                                     case .scrollLeft:
@@ -131,7 +131,7 @@ struct DemoView: View {
                                         tapLocation: nil,
                                         scrollViewSize: scrollViewGeometry.size,
                                         chartSize: chartGeometry.size,
-                                        plotAreaSize: chartProxy.plotAreaSize
+                                        plotAreaSize: chartProxy.plotSize
                                     )
                                     zoom(zoomRequest: zoomRequest, viewProxy: proxy)
                                 }
