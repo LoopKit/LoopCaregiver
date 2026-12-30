@@ -101,11 +101,11 @@ struct DoseChartView: UIViewRepresentable {
         return basalDoseEntries
     }
 
-    func scheduledBasalRate(date: Date) -> HKQuantity? {
+    func scheduledBasalRate(date: Date) -> LoopQuantity? {
         guard let scheduledBasalRatePeriod = getBasalRatePeriods().first(where: { $0.includesDate(date) }) else {
             return nil
         }
-        return HKQuantity(unit: .internationalUnitsPerHour, doubleValue: scheduledBasalRatePeriod.rate)
+        return LoopQuantity(unit: .internationalUnitsPerHour, doubleValue: scheduledBasalRatePeriod.rate)
     }
 
     func getBasalRatePeriods() -> [BasalRatePeriod] {

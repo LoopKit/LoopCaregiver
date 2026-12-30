@@ -67,7 +67,7 @@ public struct NightscoutChartScrollView: View {
                                 .onReceive(scrollRequestSubject) { scrollType in
                                     let lookbackHours = CGFloat(graphViewModel.totalGraphHours - graphViewModel.timelinePredictionHours)
                                     let lookBackWidthRatio = lookbackHours / CGFloat(graphViewModel.totalGraphHours)
-                                    let axisWidth = chartGeometry.size.width - chartProxy.plotAreaSize.width
+                                    let axisWidth = chartGeometry.size.width - chartProxy.plotSize.width
                                     let graphWithoutYAxisWidth = (containerGeometry.size.width * zoomLevel) - axisWidth
                                     let lookbackWidth = graphWithoutYAxisWidth * lookBackWidthRatio
                                     let focusedContentFrame = CGRect(x: 0, y: 0, width: lookbackWidth, height: containerGeometry.size.height)
@@ -75,7 +75,7 @@ public struct NightscoutChartScrollView: View {
                                     let request = ZoomScrollRequest(scrollType: scrollType, updatedFocusedContentFrame: focusedContentFrame, zoomAmount: zoomLevel)
                                     zoomScrollViewProxy.handleZoomScrollRequest(request)
                                 }
-                                .onChange(of: currentScale, perform: { _ in
+                                .onChange(of: currentScale) {
 //                                    if let lastScrollUpdate, Date().timeIntervalSince(lastScrollUpdate) < 0.1 {
 //                                        return
 //                                    }
@@ -84,7 +84,7 @@ public struct NightscoutChartScrollView: View {
 //                                    zoomScrollViewProxy.updateZoom(newValue, centerPosition)
 //                                    lastScrollUpdate = Date()
 //                                    scrollRequestSubject.send(.scrollViewCenter)
-                                })
+                                }
                             // TODO: Remove Disabled Zoom View Things
                             // .modifier(PinchToZoom(minScale: 0.10, maxScale: 3.0, scale: $currentScale))
                         }
@@ -93,7 +93,7 @@ public struct NightscoutChartScrollView: View {
                     // but that is causing graph centering
                     // issues
                     .padding(.init(top: 5, leading: 0, bottom: 0, trailing: 0)) // Top to prevent top Y label from clipping
-                    .onChange(of: timelineVisibleLookbackHours) { _ in
+                    .onChange(of: timelineVisibleLookbackHours) {
                         // This is to catch updates to the picker
                         scrollRequestSubject.send(.scrollViewCenter)
                     }
@@ -103,7 +103,7 @@ public struct NightscoutChartScrollView: View {
                             zoomScrollViewProxy.scrollTrailing()
                         }
                     })
-                    .onChange(of: scenePhase) { newPhase in
+                    .onChange(of: scenePhase) { _, newPhase in
                         if newPhase == .active {
                             zoomScrollViewProxy.scrollTrailing()
                         }

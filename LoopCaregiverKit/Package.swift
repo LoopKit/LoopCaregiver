@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "LoopCaregiverKit",
-    platforms: [.iOS(.v16), .watchOS(.v9)],
+    platforms: [.iOS("17.6"), .watchOS("10.6")],
     products: [
         .library(
             name: "LoopCaregiverKit",

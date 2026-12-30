@@ -6,6 +6,7 @@
 //
 
 import HealthKit
+import LoopKit
 import NightscoutKit
 import SwiftUI
 
@@ -16,7 +17,7 @@ public enum ColorType: Int, CaseIterable, Comparable {
     case red
     case clear
 
-    public init(quantity: HKQuantity) {
+    public init(quantity: LoopQuantity) {
         let glucose = quantity.doubleValue(for: .milligramsPerDeciliter)
         switch glucose {
         case -Double.infinity..<55:

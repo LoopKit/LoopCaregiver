@@ -8,6 +8,7 @@
 import Combine
 import Foundation
 import HealthKit
+import LoopKit
 import WidgetKit
 
 public class CaregiverSettings: NSObject, ObservableObject {
@@ -294,7 +295,7 @@ public enum GlucoseUnitPrefererence: Int, Codable, CaseIterable {
         }
     }
 
-    public var unit: HKUnit {
+    public var unit: LoopUnit {
         switch self {
         case .milligramsPerDeciliter:
             return .milligramsPerDeciliter

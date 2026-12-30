@@ -40,7 +40,7 @@ struct HUDView: View {
                     }
                     pickerButton
                 }
-            }.onChange(of: hudViewModel.selectedLooper) { _ in
+            }.onChange(of: hudViewModel.selectedLooper) {
                 looperPopoverShowing = false
             }
             if let (activeOverride, status) = nightscoutDataSource.activeOverrideAndStatus() {
@@ -108,7 +108,7 @@ struct HUDView: View {
 }
 
 class HUDViewModel: ObservableObject {
-    @Published var glucoseDisplayUnits: HKUnit
+    @Published var glucoseDisplayUnits: LoopUnit
     /*
      TODO: This property both reflects
      the selectedLooper of the AccountServiceManager

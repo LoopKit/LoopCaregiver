@@ -7,13 +7,14 @@
 
 import Foundation
 import HealthKit
+import LoopKit
 
 public struct LocalizationUtils {
     public static func presentableStringFromBolusAmount(_ amount: Double) -> String {
         return localizedNumberString(input: amount, maxFractionalDigits: 2)
     }
 
-    public static func presentableStringFromGlucoseAmount(_ amount: Double, displayUnits: HKUnit) -> String {
+    public static func presentableStringFromGlucoseAmount(_ amount: Double, displayUnits: LoopUnit) -> String {
         var minFractionalDigits = 0
         var maxFractionalDigits = 0
         if displayUnits == .millimolesPerLiter {

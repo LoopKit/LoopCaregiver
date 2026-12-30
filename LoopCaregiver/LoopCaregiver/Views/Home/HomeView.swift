@@ -102,7 +102,7 @@ struct HomeView: View {
             )
             .onAppear { CaregiverAnalytics.shared.recordSettingsScreen() }
         }
-        .onChange(of: scenePhase) { newPhase in
+        .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
                 if viewHasAppeared {
                     Task {
