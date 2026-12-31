@@ -62,9 +62,7 @@ struct SettingsView: View {
                 deliveryLimitsSection
                 unitsSection
                 timelineSection
-                if let profileExpiration = BuildDetails.default.profileExpiration {
-                    appExpirationSection(profileExpiration: profileExpiration)
-                }
+                appExpirationSection
                 watchSection
                 privacySection
                 experimentalSection
@@ -404,25 +402,27 @@ struct SettingsView: View {
     /*
      DIY loop specific component to show users the amount of time remaining on their build before a rebuild is necessary.
      */
-    private func appExpirationSection(profileExpiration: Date) -> some View {
-        let expirationDate = AppExpirationAlerter.calculateExpirationDate(profileExpiration: profileExpiration)
+    @ViewBuilder private var appExpirationSection: some View {
         let isTestFlight = AppExpirationAlerter.isTestFlightBuild()
-        let nearExpiration = AppExpirationAlerter.isNearExpiration(expirationDate: expirationDate)
+        let expirationDate = AppExpirationAlerter.calculateExpirationDate(isTestFlight: isTestFlight)
+        let nearExpiration = expirationDate.map(AppExpirationAlerter.isNearExpiration) ?? false
         let profileExpirationMsg = AppExpirationAlerter.createProfileExpirationSettingsMessage(expirationDate: expirationDate)
-        let readableExpirationTime = Self.dateFormatter.string(from: expirationDate)
+        let readableExpirationTime = expirationDate.map(Self.dateFormatter.string(from:))
 
         if isTestFlight {
-            return createAppExpirationSection(
+            createAppExpirationSection(
                 headerLabel: NSLocalizedString(
                     "TestFlight",
                     bundle: .main,
                     comment: "Settings app TestFlight section"
                 ),
-                footerLabel: NSLocalizedString(
-                    "TestFlight expires ",
-                    bundle: .main,
-                    comment: "Time that build expires"
-                ) + readableExpirationTime,
+                footerLabel: readableExpirationTime.map {
+                    NSLocalizedString(
+                        "TestFlight expires ",
+                        bundle: .main,
+                        comment: "Time that build expires"
+                    ) + $0
+                } ?? "",
                 expirationLabel: NSLocalizedString(
                     "TestFlight Expiration",
                     bundle: .main,
@@ -432,8 +432,8 @@ struct SettingsView: View {
                 nearExpiration: nearExpiration,
                 expirationMessage: profileExpirationMsg
             )
-        } else {
-            return createAppExpirationSection(
+        } else if let readableExpirationTime {
+            createAppExpirationSection(
                 headerLabel: NSLocalizedString(
                     "App Profile",
                     bundle: .main,

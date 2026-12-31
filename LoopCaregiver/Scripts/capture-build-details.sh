@@ -59,7 +59,7 @@ if [ -e .git ]; then
 fi
 
 plutil -replace com-app-srcroot -string "${PWD}" "${info_plist_path}"
-plutil -replace com-app-build-date -string "$(date)" "${info_plist_path}"
+plutil -replace com-app-build-date -date "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${info_plist_path}"
 plutil -replace com-app-xcode-version -string "${xcode_build_version}" "${info_plist_path}"
 
 # determine if this is a workspace build

@@ -24,8 +24,8 @@ class BuildDetails {
         cachedProfileExpirationDate = loadProfileExpirationDate()
     }
 
-    var buildDateString: String? {
-        return dict["com-app-build-date"] as? String
+    var buildDate: Date? {
+        return dict["com-app-build-date"] as? Date
     }
 
     var xcodeVersion: String? {
@@ -68,8 +68,7 @@ class BuildDetails {
     private func loadProfileExpirationDate() -> Date? {
         guard
             let profilePath = Bundle.main.path(forResource: "embedded", ofType: "mobileprovision"),
-            let profileData = try? Data(contentsOf: URL(fileURLWithPath: profilePath)),
-            let profileNSString = String(data: profileData, encoding: .ascii)
+            let profileData = try? Data(contentsOf: URL(fileURLWithPath: profilePath))
         else {
             print(
                 "WARNING: Could not find or read `embedded.mobileprovision`. If running on Simulator, there are no provisioning profiles."
@@ -77,20 +76,29 @@ class BuildDetails {
             return nil
         }
 
+        return Self.profileExpirationDate(from: profileData)
+    }
+
+    static func profileExpirationDate(from profileData: Data) -> Date? {
+        // A profile is signed, so part of it is not text. Unlike ASCII, Latin-1 accepts every byte.
+        guard let profile = String(data: profileData, encoding: .isoLatin1) else {
+            return nil
+        }
+
         let regexPattern = "<key>ExpirationDate</key>[\\W]*?<date>(.*?)</date>"
         guard let regex = try? NSRegularExpression(pattern: regexPattern, options: []),
               let match = regex.firstMatch(
-                in: profileNSString as String,
+                in: profile,
                 options: [],
-                range: NSRange(location: 0, length: profileNSString.count)
+                range: NSRange(profile.startIndex..., in: profile)
               ),
-              let range = Range(match.range(at: 1), in: profileNSString as String)
+              let range = Range(match.range(at: 1), in: profile)
         else {
             print("Warning: Could not create regex or find match.")
             return nil
         }
 
-        let dateString = String(profileNSString[range])
+        let dateString = String(profile[range])
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss'Z'"
         dateFormatter.locale = Locale(identifier: "en_US_POSIX")
