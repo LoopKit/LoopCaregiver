@@ -17,11 +17,10 @@ class AppExpirationAlerter {
     static func alertIfNeeded(viewControllerToPresentFrom: UIViewController) {
         let now = Date()
 
-        guard let profileExpiration = BuildDetails.default.profileExpiration else {
+        let isTestFlight = isTestFlightBuild()
+        guard let expirationDate = calculateExpirationDate(isTestFlight: isTestFlight) else {
             return
         }
-
-        let expirationDate = calculateExpirationDate(profileExpiration: profileExpiration)
 
         let timeUntilExpiration = expirationDate.timeIntervalSince(now)
 
@@ -47,7 +46,7 @@ class AppExpirationAlerter {
         let alertMessage = createVerboseAlertMessage(timeUntilExpirationStr: timeUntilExpirationStr!)
 
         var dialog: UIAlertController
-        if isTestFlightBuild() {
+        if isTestFlight {
             dialog = UIAlertController(
                 title: NSLocalizedString(
                     "TestFlight Expires Soon",
@@ -146,15 +145,20 @@ class AppExpirationAlerter {
         return expirationDate.timeIntervalSinceNow < settingsPageExpirationWarningModeWindow
     }
 
-    static func createProfileExpirationSettingsMessage(expirationDate: Date) -> String {
-        let nearExpiration = isNearExpiration(expirationDate: expirationDate)
-        let maxUnitCount = nearExpiration ? 2 : 1 // only include hours in the msg if near expiration
-        let readableRelativeTime: String? = relativeTimeFormatter(maxUnitCount: maxUnitCount).string(from: expirationDate.timeIntervalSinceNow)
-        let relativeTimeRemaining: String = readableRelativeTime ?? NSLocalizedString(
+    static func createProfileExpirationSettingsMessage(expirationDate: Date?) -> String {
+        let unknownTime = NSLocalizedString(
             "Unknown time",
             bundle: .main,
             comment: "Unknown amount of time in settings' profile expiration section"
         )
+        guard let expirationDate else {
+            return unknownTime
+        }
+
+        let nearExpiration = isNearExpiration(expirationDate: expirationDate)
+        let maxUnitCount = nearExpiration ? 2 : 1 // only include hours in the msg if near expiration
+        let readableRelativeTime: String? = relativeTimeFormatter(maxUnitCount: maxUnitCount).string(from: expirationDate.timeIntervalSinceNow)
+        let relativeTimeRemaining: String = readableRelativeTime ?? unknownTime
         let verboseMessage = createVerboseAlertMessage(timeUntilExpirationStr: relativeTimeRemaining)
         let conciseMessage = relativeTimeRemaining + NSLocalizedString(
             " remaining",
@@ -172,20 +176,6 @@ class AppExpirationAlerter {
         formatter.zeroFormattingBehavior = .dropLeading
         formatter.maximumUnitCount = maxUnitCount
         return formatter
-    }
-
-    static func buildDate() -> Date? {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "EEE MMM d HH:mm:ss 'UTC' yyyy"
-        dateFormatter.locale = Locale(identifier: "en_US_POSIX") // Set locale to ensure parsing works
-        dateFormatter.timeZone = TimeZone(identifier: "UTC")
-
-        guard let dateString = BuildDetails.default.buildDateString,
-              let date = dateFormatter.date(from: dateString) else {
-            return nil
-        }
-
-        return date
     }
 
     static func isTestFlightBuild() -> Bool {
@@ -213,13 +203,16 @@ class AppExpirationAlerter {
         #endif
     }
 
-    static func calculateExpirationDate(profileExpiration: Date) -> Date {
-        let isTestFlight = isTestFlightBuild()
-
-        if isTestFlight, let buildDate = buildDate() {
-            return Calendar.current.date(byAdding: .day, value: 90, to: buildDate)!
-        } else {
+    static func calculateExpirationDate(
+        isTestFlight: Bool,
+        buildDate: Date? = BuildDetails.default.buildDate,
+        profileExpiration: Date? = BuildDetails.default.profileExpiration
+    ) -> Date? {
+        guard isTestFlight else {
             return profileExpiration
         }
+
+        // TestFlight counts 90 days from the upload, so this can be slightly early.
+        return buildDate?.addingTimeInterval(.days(90))
     }
 }

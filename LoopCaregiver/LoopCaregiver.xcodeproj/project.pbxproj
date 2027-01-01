@@ -94,6 +94,7 @@
 		B63A43E22B2603ED004CFEAA /* Scripts in Resources */ = {isa = PBXBuildFile; fileRef = B63A43E12B2603ED004CFEAA /* Scripts */; };
 		D7AA4774A01BCEC733DE65FE /* CaregiverAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31662B31AFCE5DD7569F0C58 /* CaregiverAnalytics.swift */; };
 		E38A83C8C4868629B8097CBC /* CaregiverAnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A06DB512A6A6F9C3877D12C /* CaregiverAnalyticsTests.swift */; };
+		E1A7C0D22F1B4A6D9C3E5F02 /* AppExpirationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A7C0D12F1B4A6D9C3E5F01 /* AppExpirationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -184,6 +185,7 @@
 /* Begin PBXFileReference section */
 		1F0000002FBA000100000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		0A06DB512A6A6F9C3877D12C /* CaregiverAnalyticsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaregiverAnalyticsTests.swift; sourceTree = "<group>"; };
+		E1A7C0D12F1B4A6D9C3E5F01 /* AppExpirationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppExpirationTests.swift; sourceTree = "<group>"; };
 		31662B31AFCE5DD7569F0C58 /* CaregiverAnalytics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CaregiverAnalytics.swift; sourceTree = "<group>"; };
 		3D717B1629799E8A00B31B03 /* LoopCaregiver.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = LoopCaregiver.xcconfig; sourceTree = "<group>"; };
 		3DF4E0882980736C00E91E16 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -357,6 +359,7 @@
 				A9346F852AC9820500C15F70 /* OverrideViewModelTests.swift */,
 				A9DCD2F02BCD2C2C00AA258A /* OverrideViewDelegateMock.swift */,
 				0A06DB512A6A6F9C3877D12C /* CaregiverAnalyticsTests.swift */,
+				E1A7C0D12F1B4A6D9C3E5F01 /* AppExpirationTests.swift */,
 			);
 			path = LoopCaregiverTests;
 			sourceTree = "<group>";
@@ -926,6 +929,7 @@
 				A9346F862AC9820500C15F70 /* OverrideViewModelTests.swift in Sources */,
 				A9DCD2F12BCD2C2C00AA258A /* OverrideViewDelegateMock.swift in Sources */,
 				E38A83C8C4868629B8097CBC /* CaregiverAnalyticsTests.swift in Sources */,
+				E1A7C0D22F1B4A6D9C3E5F02 /* AppExpirationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
