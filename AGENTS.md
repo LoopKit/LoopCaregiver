@@ -22,7 +22,7 @@ clear user feedback matter more than anything else.
   - Since December 2026, LoopKit's `dev` is what used to be `next-dev` (the old `dev` is archived as `dev-3.14`), and Caregiver builds on it. LoopKit `dev` holds the unit and quantity types itself (`LoopQuantity`, `LoopUnit`): use them, not `HKQuantity`/`HKUnit`. It needs iOS 17.6 and watchOS 10.6 at least.
 - `LoopConfigOverride.xcconfig` (repo root, plus an optional `../../LoopConfigOverride.xcconfig`): display name, bundle ID, team ID, compilation flags (`SIMULATORS_ENABLED`, `DEBUG_FEATURES_ENABLED`).
 - `fastlane/`, `.github/workflows/`: Browser Build (GitHub Actions → TestFlight). See `fastlane/testflight.md`.
-- `.circleci/config.yml` is stale (it builds `Loop.xcworkspace` on Xcode 14). Ignore it.
+- `.circleci/config.yml`: PR checks on CircleCI. It runs the build and test commands below with Xcode 27.2.
 
 ## Build and test
 
