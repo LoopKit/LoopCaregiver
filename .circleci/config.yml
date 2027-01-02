@@ -1,19 +1,36 @@
+version: 2.1
+
+#
+# Jobs
+#
+
 jobs:
-  build:
+  test:
+    working_directory: ~/project
+    resource_class: m4pro.medium
     macos:
-      xcode: 14.1.0
+      xcode: "27.2.0"
     steps:
       - checkout
       - run:
-          name: Checkout submodules
-          command: git submodule update --init --recursive --depth 1
+          name: Build LoopCaregiver
+          command: |
+            set -o pipefail && xcodebuild -workspace LoopCaregiver.xcworkspace -scheme LoopCaregiver -destination 'platform=iOS Simulator,name=iPhone 17' build | xcpretty
       - run:
-          name: Build Loop
-          command: set -o pipefail && time xcodebuild -workspace Loop.xcworkspace -scheme 'Loop (Workspace)' -destination 'platform=iOS Simulator,name=iPhone 13,OS=15.5' build | xcpretty
+          name: Test LoopCaregiver
+          command: |
+            set -o pipefail && xcodebuild -workspace LoopCaregiver.xcworkspace -scheme LoopCaregiverTests -destination 'platform=iOS Simulator,name=iPhone 17' test | xcpretty
       - run:
-          name: Build Learn
-          command: set -o pipefail && time xcodebuild -workspace Loop.xcworkspace -scheme 'Learn (Workspace)' -destination 'platform=iOS Simulator,name=iPhone 13,OS=15.5' build | xcpretty
-      - run:
-          name: Run Tests
-          command: set -o pipefail && time xcodebuild -workspace Loop.xcworkspace -scheme 'Loop (Workspace)' -destination 'platform=iOS Simulator,name=iPhone 13,OS=15.5' test | xcpretty
+          name: Test LoopCaregiverKit
+          command: |
+            set -o pipefail && xcodebuild -workspace LoopCaregiver.xcworkspace -scheme LoopCaregiverKitTests -destination 'platform=iOS Simulator,name=iPhone 17' test | xcpretty
 
+#
+# Workflows
+#
+
+workflows:
+  version: 2.1
+  build_and_test:
+    jobs:
+      - test
